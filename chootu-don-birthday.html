@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Chootu Don 👑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0a10;
+    --ink-2:#141220;
+    --gold:#cda434;
+    --gold-bright:#f3d67a;
+    --maroon:#7a1f2b;
+    --cream:#f3ead2;
+    --smoke:rgba(243,234,210,0.55);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    height:100%;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    position:relative;
+  }
+
+  /* ---------- ambient starfield ---------- */
+  #stars{
+    position:fixed; inset:0;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(122,31,43,0.35), transparent 60%),
+      radial-gradient(900px 600px at 90% 110%, rgba(205,164,52,0.12), transparent 60%),
+      var(--ink);
+    z-index:0;
+  }
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:.5;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(1);}
+    50%{opacity:.9; transform:scale(1.6);}
+  }
+
+  .scene{
+    position:relative; z-index:1;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding:8vh 6vw;
+    transition:opacity .6s ease;
+  }
+  .hidden{ display:none; }
+
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:1.4rem;
+    font-weight:600;
+  }
+
+  h1.title{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:clamp(2.4rem, 8vw, 4.6rem);
+    line-height:1.05;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, #8a6a1e);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 18px rgba(205,164,52,.25));
+    margin-bottom:.6rem;
+  }
+  .sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.05rem, 2.6vw, 1.4rem);
+    color:var(--smoke);
+    max-width:32ch;
+    margin-bottom:3.2rem;
+  }
+
+  /* ---------- crown / candle signature ---------- */
+  .crown-wrap{
+    position:relative;
+    width:220px; height:220px;
+    margin-bottom:2.6rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .crown-glow{
+    position:absolute; inset:0;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(243,214,122,.35), transparent 70%);
+    filter:blur(6px);
+    animation:pulseGlow 2.6s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{ transform:scale(1); opacity:.7;}
+    50%{ transform:scale(1.12); opacity:1;}
+  }
+  svg.crown{ position:relative; width:150px; height:auto; }
+  .crown-flame{
+    transform-origin:center bottom;
+    animation:flicker 1.4s ease-in-out infinite;
+  }
+  .crown-flame.f2{ animation-delay:.2s; }
+  .crown-flame.f3{ animation-delay:.4s; }
+  .crown-flame.f4{ animation-delay:.15s; }
+  .crown-flame.f5{ animation-delay:.35s; }
+  @keyframes flicker{
+    0%,100%{ transform:scaleY(1) rotate(0deg); opacity:1;}
+    45%{ transform:scaleY(1.15) rotate(-2deg); opacity:.85;}
+    55%{ transform:scaleY(.9) rotate(2deg); opacity:1;}
+  }
+
+  .btn{
+    appearance:none; border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold-bright);
+    font-family:'Poppins',sans-serif;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:.82rem; font-weight:600;
+    padding:1.05rem 2.6rem;
+    border-radius:999px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:color .35s ease, box-shadow .35s ease, transform .2s ease;
+    box-shadow:0 0 0 0 rgba(243,214,122,0);
+  }
+  .btn::before{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, var(--maroon), var(--gold));
+    transform:translateX(-101%);
+    transition:transform .45s ease;
+    z-index:-1;
+  }
+  .btn:hover::before{ transform:translateX(0); }
+  .btn:hover{
+    color:#0b0a10;
+    box-shadow:0 0 34px rgba(243,214,122,.45);
+    transform:translateY(-2px);
+  }
+  .btn:active{ transform:translateY(0) scale(.98); }
+
+  .hint{
+    margin-top:1.4rem;
+    font-size:.7rem;
+    letter-spacing:.08em;
+    color:var(--smoke);
+  }
+
+  /* ---------- reveal scene ---------- */
+  .seal{
+    width:96px; height:96px;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:2rem;
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:1.8rem;
+    color:var(--gold-bright);
+    box-shadow:0 0 40px rgba(205,164,52,.35), inset 0 0 20px rgba(205,164,52,.15);
+    animation:sealIn .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes sealIn{
+    0%{ transform:scale(0) rotate(-30deg); opacity:0; }
+    70%{ transform:scale(1.15) rotate(6deg); opacity:1; }
+    100%{ transform:scale(1) rotate(0deg); }
+  }
+
+  h2.name{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:clamp(2.2rem, 7vw, 4rem);
+    color:var(--gold-bright);
+    margin-bottom:.4rem;
+    opacity:0;
+    animation:riseIn .8s ease forwards .15s;
+  }
+  .msg{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.1rem, 2.8vw, 1.55rem);
+    line-height:1.65;
+    color:var(--cream);
+    max-width:46ch;
+    opacity:0;
+    animation:riseIn .8s ease forwards .5s;
+  }
+  .msg em{ color:var(--gold-bright); font-style:italic; }
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .decree{
+    margin-top:2.6rem;
+    font-size:.68rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0;
+    animation:riseIn .8s ease forwards .9s;
+  }
+
+  .again{
+    margin-top:2.4rem;
+    background:none; border:none;
+    color:var(--smoke);
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-decoration:underline;
+    cursor:pointer;
+    opacity:0;
+    animation:riseIn .8s ease forwards 1.2s;
+  }
+
+  canvas#confetti{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:5;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<!-- SCENE 1: Opening -->
+<section class="scene" id="scene-open">
+  <div class="eyebrow">A Royal Decree</div>
+
+  <div class="crown-wrap">
+    <div class="crown-glow"></div>
+    <svg class="crown" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 150 L30 70 L65 105 L100 45 L135 105 L170 70 L180 150 Z" fill="url(#goldGrad)" stroke="#8a6a1e" stroke-width="2"/>
+      <rect x="18" y="148" width="164" height="16" rx="4" fill="url(#goldGrad)" stroke="#8a6a1e" stroke-width="2"/>
+      <circle cx="100" cy="45" r="7" fill="#7a1f2b" stroke="#f3d67a" stroke-width="2"/>
+      <circle cx="30" cy="70" r="5" fill="#7a1f2b" stroke="#f3d67a" stroke-width="2"/>
+      <circle cx="170" cy="70" r="5" fill="#7a1f2b" stroke="#f3d67a" stroke-width="2"/>
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f3d67a"/>
+          <stop offset="100%" stop-color="#a9821f"/>
+        </linearGradient>
+      </defs>
+      <!-- candle flames rising from crown points -->
+      <g class="crown-flame f1"><ellipse cx="20" cy="150" rx="4" ry="9" fill="#f3d67a"/></g>
+      <g class="crown-flame f2"><ellipse cx="65" cy="105" rx="4" ry="9" fill="#f3d67a"/></g>
+      <g class="crown-flame f3"><ellipse cx="100" cy="45" rx="4.5" ry="10" fill="#ffe6a3"/></g>
+      <g class="crown-flame f4"><ellipse cx="135" cy="105" rx="4" ry="9" fill="#f3d67a"/></g>
+      <g class="crown-flame f5"><ellipse cx="180" cy="150" rx="4" ry="9" fill="#f3d67a"/></g>
+    </svg>
+  </div>
+
+  <h1 class="title">Chootu Don<br>Turns a Year<br>Wiser</h1>
+  <p class="sub">Every empire has its day. Today, it's yours.</p>
+
+  <button class="btn" id="beginBtn">Begin the Celebration</button>
+  <div class="hint">tap to open your birthday decree</div>
+</section>
+
+<!-- SCENE 2: Reveal -->
+<section class="scene hidden" id="scene-reveal">
+  <div class="seal">CD</div>
+  <h2 class="name">Happy Birthday, Boss.</h2>
+  <p class="msg">
+    Another year, another chapter added to the legend. May your <em>hustle</em> stay sharp,
+    your <em>circle</em> stay loyal, and your <em>cake</em> always outnumber your candles.
+    Here's to the one who runs the show — <em>Chootu Don</em>, today the crown is officially yours.
+  </p>
+  <div class="decree">— signed, with love, by everyone who knows you're the real boss —</div>
+  <button class="again" id="againBtn">play it again</button>
+</section>
+
+<script>
+  // starfield
+  const starsWrap = document.getElementById('stars');
+  const starCount = 70;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    s.style.animationDuration = (2.5+Math.random()*3)+'s';
+    starsWrap.appendChild(s);
+  }
+
+  const sceneOpen = document.getElementById('scene-open');
+  const sceneReveal = document.getElementById('scene-reveal');
+  const beginBtn = document.getElementById('beginBtn');
+  const againBtn = document.getElementById('againBtn');
+
+  beginBtn.addEventListener('click', () => {
+    sceneOpen.classList.add('hidden');
+    sceneReveal.classList.remove('hidden');
+    burstConfetti();
+  });
+  againBtn.addEventListener('click', () => {
+    sceneReveal.classList.add('hidden');
+    sceneOpen.classList.remove('hidden');
+  });
+
+  // lightweight confetti burst
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let particles = [];
+  const colors = ['#cda434','#f3d67a','#7a1f2b','#f3ead2'];
+
+  function burstConfetti(){
+    particles = [];
+    const count = 140;
+    for(let i=0;i<count;i++){
+      particles.push({
+        x: canvas.width/2 + (Math.random()-0.5)*120,
+        y: canvas.height*0.35,
+        vx: (Math.random()-0.5)*9,
+        vy: Math.random()*-9 - 4,
+        size: 4+Math.random()*5,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*360,
+        vr: (Math.random()-0.5)*10,
+        gravity: 0.22 + Math.random()*0.1,
+        life: 0
+      });
+    }
+    requestAnimationFrame(animate);
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    particles.forEach(p=>{
+      p.vy += p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life++;
+      if(p.y < canvas.height + 20 && p.life < 260){
+        alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+        ctx.restore();
+      }
+    });
+    if(alive) requestAnimationFrame(animate);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+</script>
+</body>
+</html>
