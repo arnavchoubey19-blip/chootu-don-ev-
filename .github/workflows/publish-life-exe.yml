@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "life-exe/**"
+      - "apex-rush/**"
       - ".github/workflows/publish-life-exe.yml"
   workflow_dispatch:
 
@@ -32,6 +33,7 @@ jobs:
           mkdir -p _site
           cp chootu-don-birthday.html _site/
           cp -R life-exe _site/life-exe
+          cp -R apex-rush _site/apex-rush
           touch _site/.nojekyll
 
       - name: Configure Pages
