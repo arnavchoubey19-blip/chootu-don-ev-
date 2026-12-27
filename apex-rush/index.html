@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="APEX//RUSH — Midnight Circuit. An offline-ready arcade racing game.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>APEX//RUSH — Midnight Circuit</title>
+<style>
+:root{--cyan:#65f4ef;--blue:#68a9ff;--pink:#ff4a9b;--gold:#ffd477;--ink:#050914;--glass:rgba(7,14,29,.72)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#f4f8ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;background:#091529}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(1,4,13,.35) 100%),linear-gradient(180deg,rgba(2,6,16,.15),transparent 24%,transparent 70%,rgba(2,5,13,.45)}
+.top{position:fixed;top:max(14px,env(safe-area-inset-top));left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;z-index:3}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #78f5f088;border-radius:12px;background:linear-gradient(145deg,#153b50dd,#171b38dd);box-shadow:0 0 28px #35dbe633;font-weight:1000;font-style:italic;color:var(--cyan);letter-spacing:-.12em}.brand strong{display:block;font-size:14px;letter-spacing:.18em;font-weight:1000}.brand small{display:block;font-size:8px;letter-spacing:.29em;color:#9fb3d4;margin-top:3px}.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.chip{border:1px solid #83b6d533;background:var(--glass);backdrop-filter:blur(12px);padding:8px 11px;border-radius:99px;color:#b8c9e4;font:700 9px ui-monospace,monospace;letter-spacing:.08em}.chip.online{color:#7fffe0;border-color:#65f4ef55}.chip.offline{color:#ffd477;border-color:#ffd47766}
+.hud{position:fixed;left:18px;top:82px;display:grid;gap:9px;z-index:3;pointer-events:none}.panel{background:linear-gradient(145deg,rgba(9,18,36,.83),rgba(7,12,27,.65));border:1px solid #9bc5eb2c;backdrop-filter:blur(16px);box-shadow:0 12px 32px #0005;border-radius:15px}.statbox{padding:11px 14px;min-width:126px}.label{font:800 8px ui-monospace,monospace;letter-spacing:.2em;color:#91a7c9}.big{font:900 26px ui-monospace,monospace;line-height:1.1;letter-spacing:-.07em;margin-top:4px}.unit{font-size:9px;color:#8ea7c8;letter-spacing:.1em}.speed{color:var(--cyan);text-shadow:0 0 18px #65f4ef66}.rightHud{position:fixed;right:18px;top:82px;display:grid;gap:9px;z-index:3;pointer-events:none}.lapbox{min-width:120px;padding:11px 14px;text-align:right}.lap{font:900 22px ui-monospace,monospace;margin-top:4px}.lap span{color:var(--cyan)}.progress{height:5px;background:#253149;border-radius:9px;margin-top:9px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px #65f4ef;transition:width .15s}.nitrobox{padding:11px 14px;min-width:150px}.nitro-track{height:8px;border-radius:10px;background:#293149;margin-top:9px;overflow:hidden}.nitro-track i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#67f1e8,#6d98ff,#d37aff);box-shadow:0 0 12px #65f4ef88}
+.bottomHud{position:fixed;left:18px;right:18px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:10px;z-index:4;pointer-events:none}.controlsHint{font:800 9px ui-monospace,monospace;letter-spacing:.09em;color:#c1d0e6;text-shadow:0 2px 9px #000;padding:10px 12px;background:#081326a6;border:1px solid #8bb8df2a;border-radius:12px}.controlsHint b{color:var(--cyan)}.touchControls{display:none;gap:9px;pointer-events:auto}.touchBtn{width:57px;height:57px;border:1px solid #8eeff077;border-radius:18px;background:linear-gradient(145deg,#17364edc,#111a35dc);color:white;font-size:22px;font-weight:900;box-shadow:0 8px 22px #0008;backdrop-filter:blur(12px);touch-action:none}.touchBtn.boost{width:67px;height:67px;border-radius:50%;color:#07101b;background:linear-gradient(145deg,#85fff3,#7fa6ff 60%,#cc7aff);border:0;box-shadow:0 0 30px #61e9ef66;font-size:11px;letter-spacing:.04em}.touchBtn:active{transform:scale(.94);filter:brightness(1.25)}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 42%,#13294ad9,#050914ed 72%);z-index:10;transition:opacity .35s}.overlay.hide{opacity:0;pointer-events:none}.card{width:min(560px,100%);position:relative;overflow:hidden;border:1px solid #85e8f04f;border-radius:25px;padding:clamp(22px,5vw,38px);background:linear-gradient(145deg,rgba(15,29,53,.92),rgba(8,13,29,.94));box-shadow:0 28px 100px #000b,0 0 65px #43dfe51a}.card:before{content:"";position:absolute;inset:-40% -10% auto;height:240px;background:linear-gradient(100deg,transparent,#55e8ef19,#a46bff1b,transparent);transform:rotate(-12deg);pointer-events:none}.eyebrow{font:900 9px ui-monospace,monospace;color:var(--cyan);letter-spacing:.29em}.title{font-size:clamp(40px,9vw,70px);line-height:.84;font-weight:1000;letter-spacing:-.09em;margin:17px 0 13px;text-transform:uppercase}.title em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #65f4ef55}.sub{font-size:12px;color:#b6c7e0;line-height:1.7;max-width:430px}.featureRow{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 22px}.feature{font:800 8px ui-monospace,monospace;letter-spacing:.1em;padding:7px 9px;border-radius:99px;border:1px solid #86b7e337;color:#c5d6ef;background:#0b1930}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:12px;padding:14px 19px;font:1000 10px ui-monospace,monospace;letter-spacing:.13em;cursor:pointer}.primary{color:#06111c;background:linear-gradient(100deg,#7ffcf0,#78aaff 60%,#d18bff);box-shadow:0 9px 28px #62e6ed33}.secondary{color:#d6e3f5;background:#15233b;border:1px solid #7ea7cf44}.smallnote{font-size:9px;color:#8da2c1;line-height:1.6;margin-top:15px}.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:15px 23px;border:1px solid #7ef5ef88;border-radius:15px;background:#08182deF;color:#e9ffff;font:900 22px ui-monospace,monospace;letter-spacing:.15em;z-index:8;box-shadow:0 0 40px #4be3e455;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.finish{font-size:12px;color:#d7e6f9;line-height:1.8;margin:13px 0}.mobile .touchControls{display:flex}.mobile .controlsHint{display:none}
+@media(max-width:650px){.top{left:10px;right:10px;top:10px}.brand strong{font-size:11px}.mark{width:34px;height:34px}.chip{font-size:7px;padding:7px 8px}.hud{left:10px;top:64px;gap:6px}.rightHud{right:10px;top:64px;gap:6px}.statbox{min-width:104px;padding:8px 10px}.big{font-size:20px}.lapbox{min-width:100px;padding:8px 10px}.lap{font-size:18px}.nitrobox{min-width:120px;padding:8px 10px}.label{font-size:7px}.bottomHud{left:10px;right:10px;bottom:12px}.touchBtn{width:51px;height:51px}.touchBtn.boost{width:60px;height:60px}.card{padding:23px}.title{font-size:49px}}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="APEX RUSH racing game"></canvas><div class="vignette"></div>
+<header class="top">
+ <div class="brand"><div class="mark">A//R</div><div><strong>APEX<span style="color:var(--cyan)">//</span>RUSH</strong><small>MIDNIGHT CIRCUIT · ARCADE RACING</small></div></div>
+ <div class="chips"><div class="chip" id="modeChip">TIME ATTACK</div><div class="chip online" id="offlineChip">● CHECKING CACHE</div></div>
+</header>
+<section class="hud">
+ <div class="panel statbox"><div class="label">VELOCITY</div><div class="big speed" id="speed">000</div><div class="unit">KM / H</div></div>
+ <div class="panel statbox"><div class="label">BEST RUN</div><div class="big" id="best">--.--</div><div class="unit">SECONDS</div></div>
+</section>
+<section class="rightHud">
+ <div class="panel lapbox"><div class="label">LAP / 3</div><div class="lap"><span id="lap">1</span> <small style="font-size:12px;color:#91a7c9">/ 3</small></div><div class="progress"><i id="lapFill"></i></div></div>
+ <div class="panel nitrobox"><div style="display:flex;justify-content:space-between;gap:8px"><div class="label">NITRO BOOST</div><div class="label" id="nitroText">100%</div></div><div class="nitro-track"><i id="nitroFill"></i></div></div>
+</section>
+<div class="bottomHud"><div class="controlsHint">STEER <b>← →</b> &nbsp; ACCELERATE <b>↑ / W</b> &nbsp; BRAKE <b>↓</b> &nbsp; NITRO <b>SPACE</b></div><div class="touchControls"><button class="touchBtn" data-control="left">◀</button><button class="touchBtn" data-control="right">▶</button><button class="touchBtn" data-control="brake">▼</button><button class="touchBtn boost" data-control="boost">NITRO</button><button class="touchBtn" data-control="gas">▲</button></div></div>
+<div class="toast" id="toast">3</div>
+<div class="overlay" id="menu"><div class="card"><div class="eyebrow">CLOSED-COURSE ARCADE RACING</div><div class="title">APEX<em>//RUSH</em></div><div class="sub">Own the midnight circuit. Thread through rival racers, hit the boost zones, and chase a clean three-lap record. Built to run offline after the first online visit.</div><div class="featureRow"><span class="feature">PSEUDO-3D TRACK</span><span class="feature">RIVAL TRAFFIC</span><span class="feature">NITRO SYSTEM</span><span class="feature">OFFLINE READY</span></div><div class="actions"><button class="primary" id="start">START ENGINE →</button><button class="secondary" id="how">HOW TO PLAY</button></div><div class="smallnote" id="menuNote">Desktop: Arrow keys / WASD · Space = nitro · Down = brake<br>Mobile: on-screen controls. First load needs internet so the browser can cache the game.</div></div></div>
+<div class="overlay hide" id="result"><div class="card"><div class="eyebrow">CHECKERED FLAG · MIDNIGHT CIRCUIT</div><div class="title" style="font-size:clamp(37px,8vw,58px)">RACE <em>COMPLETE</em></div><div class="finish" id="finishText">You crossed the line.</div><div class="actions"><button class="primary" id="again">RACE AGAIN →</button><button class="secondary" id="home">MAIN MENU</button></div><div class="smallnote">Your best time is stored on this browser. Share the game link with friends and challenge their lap times.</div></div></div>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false});
+const $=id=>document.getElementById(id);
+let W=innerWidth,H=innerHeight,DPR=Math.min(devicePixelRatio||1,2),horizon=H*.37;
+function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);horizon=H*.37;document.body.classList.toggle('mobile',W<760);draw(0)}
+addEventListener('resize',resize);
+const keys={left:false,right:false,gas:false,brake:false,boost:false};
+let mode='menu',last=0,elapsed=0,gameTime=0,speed=0,playerX=0,roadTravel=0,nitro=100,lap=1,score=0,shake=0,flash=0,curve=0,curveTarget=0,traffic=[],particles=[],lastSpawn=0,boosting=false,finishTime=0;
+let best=0;try{best=Number(localStorage.getItem('apexrush-best')||0)}catch{}
+$('best').textContent=best?best.toFixed(2):'--.--';
+function rng(a,b){return a+Math.random()*(b-a)}
+function addTraffic(y=-.1){traffic.push({x:rng(-.79,.79),y,speed:rng(.23,.5),color:['#e94675','#42d8e4','#f2a94d','#9b78fa','#d9e7ff'][Math.floor(rng(0,5))],w:rng(.82,1.12),passed:false})}
+function reset(){elapsed=0;gameTime=0;speed=0;playerX=0;roadTravel=0;nitro=100;lap=1;score=0;shake=0;flash=0;curve=0;curveTarget=0;traffic=[];particles=[];lastSpawn=0;for(let i=0;i<7;i++)addTraffic(rng(-.9,.65));$('lap').textContent='1';$('lapFill').style.width='0%';$('speed').textContent='000';$('nitroFill').style.width='100%';$('nitroText').textContent='100%'}
+function start(){reset();mode='countdown';$('menu').classList.add('hide');$('result').classList.add('hide');countdown(3)}
+function countdown(n){if(n<=0){mode='race';last=performance.now();toast('GO!');return}toast(String(n));setTimeout(()=>countdown(n-1),650)}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),420)}
+function finish(){mode='finish';finishTime=elapsed;if(!best||finishTime<best){best=finishTime;try{localStorage.setItem('apexrush-best',String(best))}catch{}$('best').textContent=best.toFixed(2)}$('finishText').innerHTML=`<b style="color:var(--cyan);font-size:28px">${finishTime.toFixed(2)}s</b><br>Final score: ${score.toLocaleString()} · Best time: ${best.toFixed(2)}s<br>${finishTime<=best?'NEW PERSONAL BEST!':'Run it back and beat your record.'}`;$('result').classList.remove('hide')}
+function roadCenter(y){const t=(y-horizon)/(H-horizon);return W*.5 + curve*Math.pow(t,1.55)*W*.25 + Math.sin(roadTravel*.0008+t*2.6)*t*W*.018}
+function roadHalf(y){const t=(y-horizon)/(H-horizon);return W*(.045+.42*Math.pow(Math.max(0,t),.94))}
+function polygon(points,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fill()}
+function drawBackground(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#071024');sky.addColorStop(.48,'#19345a');sky.addColorStop(.72,'#e16e88');sky.addColorStop(1,'#f4ac77');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const glow=ctx.createRadialGradient(W*.5,horizon*.95,5,W*.5,horizon*.95,W*.42);glow.addColorStop(0,'#ffd99c88');glow.addColorStop(.3,'#f17b9a33');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H*.8);
+ // Stars
+ for(let i=0;i<68;i++){let x=(i*137.7)%W,y=(i*47.3)%(horizon*.82);ctx.fillStyle=`rgba(210,231,255,${.25+((i*13)%7)/12})`;ctx.fillRect(x,y,1.3,1.3)}
+ // Distant skyline
+ const base=horizon+H*.06;for(let i=0;i<46;i++){let bw=W/38*rngFixed(i,0.6,1.2),x=i*W/42-W*.01,bh=H*(.025+rngFixed(i,1,50)*.0009);ctx.fillStyle=i%3===0?'#152b4c':'#102441';ctx.fillRect(x,base-bh,bw,bh);if(i%4===0){ctx.fillStyle='#67e9ee66';for(let wy=base-bh+7;wy<base-4;wy+=8)ctx.fillRect(x+5,wy,2,2)}}
+ // Mountains
+ ctx.beginPath();ctx.moveTo(0,horizon+H*.055);for(let i=0;i<=20;i++){let x=i*W/20,y=horizon+H*(.02+Math.sin(i*2.2)*.025+Math.cos(i*.75)*.015);ctx.lineTo(x,y)}ctx.lineTo(W,horizon+H*.12);ctx.lineTo(0,horizon+H*.12);ctx.closePath();ctx.fillStyle='#152847';ctx.fill();
+ // terrain
+ const land=ctx.createLinearGradient(0,horizon,0,H);land.addColorStop(0,'#36546a');land.addColorStop(1,'#071a28');ctx.fillStyle=land;ctx.fillRect(0,horizon,W,H-horizon);
+}
+function rngFixed(i,a,b){let z=Math.sin(i*127.1+19.19)*43758.5453;return a+(z-Math.floor(z))*(b-a)}
+function drawTrack(){const strips=75;for(let i=0;i<strips;i++){const t1=i/strips,t2=(i+1)/strips;const y1=horizon+t1*(H-horizon),y2=horizon+t2*(H-horizon),c1=roadCenter(y1),c2=roadCenter(y2),h1=roadHalf(y1),h2=roadHalf(y2);const stripe=(Math.floor((roadTravel*.028)+i/3)%2)===0;
+ ctx.fillStyle=stripe?'#173b42':'#18353a';ctx.fillRect(0,y1,W,y2-y1+1);
+ polygon([[c1-h1*1.13,y1],[c1+h1*1.13,y1],[c2+h2*1.13,y2],[c2-h2*1.13,y2]],stripe?'#e7edf2':'#bd3b63');
+ polygon([[c1-h1,y1],[c1+h1,y1],[c2+h2,y2],[c2-h2,y2]],stripe?'#273146':'#202a3b');
+ // lane markers
+ const markA=(Math.floor(roadTravel*.025+i/2)%2)===0;
+ if(markA){for(let lane=-1;lane<=1;lane++){if(lane===0)continue;const xx1=c1+lane*h1*.34,xx2=c2+lane*h2*.34,ww1=Math.max(1,h1*.008),ww2=Math.max(1,h2*.008);polygon([[xx1-ww1,y1],[xx1+ww1,y1],[xx2+ww2,y2],[xx2-ww2,y2]],'#d4e5f288')}}
+ }
+ // track-side neon pylons
+ for(let i=0;i<12;i++){let t=((i/12+((roadTravel*.00055)%1))%1),y=horizon+t*(H-horizon),c=roadCenter(y),h=roadHalf(y),scale=.25+t*1.8;for(const side of [-1,1]){let x=c+side*h*1.23;ctx.fillStyle='#70f5ef';ctx.globalAlpha=.35+t*.45;ctx.fillRect(x-2*scale,y-34*scale,4*scale,32*scale);ctx.fillStyle='#f65f9c';ctx.fillRect(x-5*scale,y-36*scale,10*scale,4*scale)}ctx.globalAlpha=1}
+}
+function drawCar(x,y,scale,color,player=false){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.shadowColor=player?'#65f4ef':'#000';ctx.shadowBlur=player?22:8;
+ // shadow
+ ctx.fillStyle='#02040a99';ctx.beginPath();ctx.ellipse(0,9,24,46,0,0,Math.PI*2);ctx.fill();
+ // tires
+ ctx.fillStyle='#070a10';roundRect(-25,-26,10,34,4);roundRect(15,-26,10,34,4);roundRect(-25,19,10,31,4);roundRect(15,19,10,31,4);
+ // body
+ const body=ctx.createLinearGradient(-25,0,25,0);body.addColorStop(0,'#141c2d');body.addColorStop(.18,color);body.addColorStop(.75,color);body.addColorStop(1,'#151a2c');ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-18,-44);ctx.quadraticCurveTo(-23,-38,-24,-17);ctx.lineTo(-25,27);ctx.quadraticCurveTo(-23,45,-14,49);ctx.lineTo(14,49);ctx.quadraticCurveTo(23,45,25,27);ctx.lineTo(24,-17);ctx.quadraticCurveTo(23,-38,18,-44);ctx.quadraticCurveTo(0,-52,-18,-44);ctx.fill();
+ // front/rear details
+ ctx.fillStyle='#0a1828';ctx.beginPath();ctx.moveTo(-16,-28);ctx.quadraticCurveTo(0,-41,16,-28);ctx.lineTo(13,-5);ctx.lineTo(-13,-5);ctx.closePath();ctx.fill();ctx.fillStyle='#8de8ffbb';ctx.beginPath();ctx.moveTo(-13,-26);ctx.quadraticCurveTo(0,-35,13,-26);ctx.lineTo(10,-10);ctx.lineTo(-10,-10);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#0a1222';roundRect(-18,4,36,20,5);ctx.fillStyle='#10192b';roundRect(-16,7,32,14,4);
+ ctx.fillStyle=player?'#66f6f0':'#f15a79';ctx.shadowColor=player?'#6bfff4':'#ff5575';ctx.shadowBlur=15;roundRect(-20,38,11,5,2);roundRect(9,38,11,5,2);
+ ctx.shadowBlur=0;ctx.fillStyle='#f4f7ff';roundRect(-15,-47,30,4,2);ctx.fillStyle='#111827';roundRect(-7,-52,14,4,2);ctx.restore()}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawTraffic(){for(const c of traffic){let y=horizon+c.y*(H-horizon);if(c.y<0||c.y>1.12)continue;let center=roadCenter(y),half=roadHalf(y),x=center+c.x*half*.88,scale=.16+c.y*.92;drawCar(x,y,scale*c.w,c.color,false)}}
+function drawPlayer(){let x=W*.5+playerX*W*.31;let y=H*.79; if(shake>0){x+=rng(-shake,shake);y+=rng(-shake,shake)}drawCar(x,y,Math.min(1.5,W/720), '#26d4dc',true);if(boosting){ctx.save();ctx.globalCompositeOperation='screen';for(let i=0;i<7;i++){let xx=x+rng(-18,18),yy=y+45+rng(0,40);ctx.fillStyle=i%2?'#61e8ff':'#c58bff';ctx.globalAlpha=rng(.18,.6);ctx.beginPath();ctx.ellipse(xx,yy,rng(2,7),rng(9,22),0,0,Math.PI*2);ctx.fill()}ctx.restore()}}
+function update(dt){if(mode!=='race')return;elapsed+=dt;gameTime+=dt;const steer=(keys.right?1:0)-(keys.left?1:0);boosting=keys.boost&&nitro>0&&speed>75;if(keys.gas)speed+=105*dt;else speed-=25*dt;if(keys.brake)speed-=175*dt;if(boosting){speed+=190*dt;nitro=Math.max(0,nitro-35*dt)}else nitro=Math.min(100,nitro+7*dt);speed=Math.max(0,Math.min(320,speed));playerX+=steer*dt*(1.1+speed/180);playerX=Math.max(-1.18,Math.min(1.18,playerX));if(Math.abs(playerX)>.95){speed=Math.max(65,speed-95*dt);shake=3;score=Math.max(0,score-2)}else shake=Math.max(0,shake-18*dt);roadTravel+=speed*dt*2.9;curveTarget=Math.sin(roadTravel*.00044)*.72+Math.sin(roadTravel*.00019)*.3;curve+=(curveTarget-curve)*dt*.7;
+ for(const c of traffic){c.y+=dt*(.19+speed/440+c.speed*.23);if(!c.passed&&c.y>.85&&Math.abs(c.x-playerX)<.25){c.passed=true;if(Math.abs(c.x-playerX)<.14){speed=Math.max(55,speed*.58);shake=10;flash=.28;nitro=Math.max(0,nitro-18)}else score+=150}if(c.y>1.18){traffic.splice(traffic.indexOf(c),1);addTraffic(-rng(.15,.8))}}
+ if(elapsed-lastSpawn>2.0){lastSpawn=elapsed;addTraffic(-.15)}flash=Math.max(0,flash-dt);if(roadTravel%3600<speed*dt*2.9){lap=Math.min(3,Math.floor(roadTravel/3600)+1);$('lap').textContent=lap}
+ const p=(roadTravel%(3600*3))/(3600*3);$('lapFill').style.width=(p*100)+'%';$('speed').textContent=String(Math.round(speed)).padStart(3,'0');$('nitroFill').style.width=nitro+'%';$('nitroText').textContent=Math.round(nitro)+'%';score+=Math.round(speed*dt*.08);if(roadTravel>=10800){finish()}}
+function draw(dt){ctx.setTransform(DPR,0,0,DPR,0,0);drawBackground();drawTrack();drawTraffic();drawPlayer();if(flash>0){ctx.fillStyle=`rgba(255,70,110,${flash})`;ctx.fillRect(0,0,W,H)}if(mode==='race'){ctx.fillStyle='#e8f7ff';ctx.font='800 10px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('MIDNIGHT CIRCUIT  /  FULL THROTTLE',W/2,H*.16)}}
+function loop(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);draw(dt);requestAnimationFrame(loop)}
+function setControl(k,v){keys[k]=v}
+addEventListener('keydown',e=>{const m={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',Space:'boost'};if(m[e.code]){e.preventDefault();setControl(m[e.code],true)}if(e.code==='Escape'&&mode==='race'){mode='paused';$('menu').classList.remove('hide');$('menuNote').innerHTML='RACE PAUSED · Press RESUME to continue.';$('start').textContent='RESUME RACE →'}});
+addEventListener('keyup',e=>{const m={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',Space:'boost'};if(m[e.code])setControl(m[e.code],false)});
+document.querySelectorAll('[data-control]').forEach(b=>{let k=b.dataset.control;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);setControl(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();setControl(k,false)}))});
+$('start').onclick=()=>{if(mode==='paused'){mode='race';$('menu').classList.add('hide');$('start').textContent='START ENGINE →';last=performance.now()}else start()};$('again').onclick=start;$('home').onclick=()=>{$('result').classList.add('hide');$('menu').classList.remove('hide');mode='menu'};$('how').onclick=()=>{ $('menuNote').innerHTML='Desktop: ← → or A/D steer · ↑ or W accelerate · ↓ or S brake · SPACE nitro.<br>Mobile: use the on-screen arrows and pedal buttons. Complete 3 laps. Avoid rivals. Stay on track.'};
+if(W<760)document.body.classList.add('mobile');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(async reg=>{await navigator.serviceWorker.ready;$('offlineChip').textContent='● OFFLINE CACHE READY';$('offlineChip').className='chip offline';}).catch(()=>{$('offlineChip').textContent='● ONLINE MODE'})}else{$('offlineChip').textContent='● BROWSER CACHE ONLY'}
+resize();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
