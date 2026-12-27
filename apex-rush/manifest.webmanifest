@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "APEX//RUSH — Midnight Circuit",
+  "short_name": "APEX RUSH",
+  "description": "An offline-ready midnight arcade racing game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050914",
+  "theme_color": "#070b16",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
